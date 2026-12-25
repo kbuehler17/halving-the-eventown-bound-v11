@@ -4,7 +4,7 @@ A family `F ⊆ Sₙ` is *even-cycle-intersecting* (ECI) if `a⁻¹b` has a cycl
 distinct `a, b ∈ F`. Let `M(n)` be the largest size of an ECI family in `Sₙ`. Lindzey
 (arXiv:2601.12613) proved `M(n) ≤ 2^(n-1)`, with equality when `n` is a power of 2.
 
-This is the Lean source of version 10 of the paper *Halving the Eventown Bound: Even-cycle-intersecting
+This is the Lean source of version 11 of the paper *Halving the Eventown Bound: Even-cycle-intersecting
 families of permutations and exact values*. The paper proves `M(n) ≤ 2^(n-2)` for every `n ≥ 3`
 that is not a power of 2 (Theorem 1, formalised here as `ECI.thmA`) and `M(2m) ≥ 2^m M(m)`
 (Theorem 2, `ECI.doubling` and `ECI.doubling_pow`). With the other results of the paper, these
@@ -38,10 +38,11 @@ This repository formally proves, in Lean 4 with Mathlib:
   `ECI/Table.lean` (`ECI.row1`, …, `ECI.row32`) records an earlier table, before Theorem 1 and
   doubling; it is not the paper's Table 1.
 
-Earlier versions: the v8 source is at tag v8 of <https://github.com/kbuehler17/eci-lean>; the v7
+Earlier versions: the v10 source is at tag v10 of
+<https://github.com/kbuehler17/halving-the-eventown-bound>; the v8 source is at tag v8 of <https://github.com/kbuehler17/eci-lean>; the v7
 source is at tag v1.0 of <https://github.com/kbuehler17/eci-odd-lean>. Preprints: v7
 <https://doi.org/10.5281/zenodo.25304727>, v8 <https://doi.org/10.5281/zenodo.25330514>, v9
-<https://doi.org/10.5281/zenodo.25393292>.
+<https://doi.org/10.5281/zenodo.25393292>, v10 <https://doi.org/10.5281/zenodo.25544673>.
 
 Axiom checks: `lake env lean AxCheck.lean` and the other `Ax*.lean` files; their outputs are in
 `AXIOMS-*.txt`. `checks/` holds the explicit families (including the 4096-member family in `S₁₄`,
@@ -99,9 +100,13 @@ Expected axiom output for every result: `[propext, Classical.choice, Quot.sound]
 | Table 1 of the paper, both bounds in every row | `ECI.V10.row1`, …, `ECI.V10.row32` | `TableV10.lean` |
 | `M(6) = 16` (kernel-checked search) | `ECI.M6_eq_16` | `M6Exact.lean` |
 | `M(n) ≥ 20 M(n-6)` | `ECI.gadget20` | `Gadget7.lean` |
+| Theorem 21: `∑_{u ∈ Pg} det(I+u) · ∏ \|B_i\| = \|P\| det(S+N)`, `det(S+N) > 0`; `Pg` contains an element of odd order | `ECI.sylow_coset_identity`, `ECI.sylow_coset_formula`, `ECI.sylow_cosetMat_det_pos`, `ECI.sylow_coset_odd` | `SylowCoset.lean`, `OddCycleDet.lean` |
+| `det(I+u) = 2^{c(u)}` if all cycles of `u` are odd, `0` otherwise | `ECI.det_one_add_pm_of_odd`, `ECI.det_one_add_pm_eq` | `OddCycleDet.lean` |
+| Corollary 22: a Sylow 2-subgroup is an inclusion-maximal ECI family; Sylow 2-subgroups are conjugate by an element of odd order | `ECI.sylow_isECI`, `ECI.sylow_eci_maximal`, `ECI.sylow_conj_odd` | `SylowCoset.lean` |
 
 Supporting files: `CauchyBinet.lean`, `Minors.lean`, `PermMat.lean`, `Cycle.lean`, `Diag.lean`,
-`Gram.lean` (the determinant and Gram machinery behind the upper bounds).
+`Gram.lean` (the determinant and Gram machinery behind the upper bounds); `Compound.lean`,
+`CosetAvg.lean`, `EvenCycle.lean`, `SylowCount.lean`, `DetNe.lean` (behind Theorem 21).
 
 ## Supporting computations (`checks/`)
 

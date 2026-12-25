@@ -23,3 +23,4 @@ import ECI.Doubling
 import ECI.ThmA
 import ECI.DoublingGeneral
 import ECI.TableV10
+import ECI.OddCycleDet
